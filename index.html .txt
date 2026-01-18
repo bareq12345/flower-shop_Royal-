@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Цветочный магазин</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial;
+      background:#f7f7f7;
+      padding:10px;
+    }
+    h2 { text-align:center }
+    .card {
+      background:#fff;
+      border-radius:12px;
+      padding:12px;
+      margin-bottom:12px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+    button {
+      background:#ff4d6d;
+      color:#fff;
+      border:none;
+      padding:8px 14px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🌸 Цветочный магазин</h2>
+
+<div class="card">
+  <h3>Букет красных роз</h3>
+  <p>Цена: 25$</p>
+  <button onclick="addToCart('Букет красных роз',25)">
+    Добавить в корзину
+  </button>
+</div>
+
+<div class="card">
+  <h3>Букет тюльпанов</h3>
+  <p>Цена: 18$</p>
+  <button onclick="addToCart('Букет тюльпанов',18)">
+    Добавить в корзину
+  </button>
+</div>
+
+<button onclick="checkout()">🛒 Оформить заказ</button>
+
+<script>
+  const tg = Telegram.WebApp;
+  let cart = [];
+
+  tg.expand();
+
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    tg.showAlert("Добавлено в корзину 🌷");
+  }
+
+  function checkout() {
+    tg.sendData(JSON.stringify(cart));
+  }
+</script>
+
+</body>
+</html>
+
